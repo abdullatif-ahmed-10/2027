@@ -1,0 +1,521 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#170f25">
+<title>Abdo & Monushti | 2027</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: #170f25;
+  color: #fff1f5;
+  font-family: Tahoma, Arial, sans-serif;
+  overflow-x: hidden;
+}
+
+:root {
+  --pink: #f7bfd7;
+  --gold: #e8c58b;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(#fff 1px, transparent 1px),
+    radial-gradient(#f7c8df 1px, transparent 1px);
+  background-size: 85px 85px, 130px 130px;
+  opacity: .4;
+  animation: stars 5s infinite alternate;
+}
+
+@keyframes stars {
+  to { opacity: .8; }
+}
+
+/* صفحة الباسورد */
+
+#lockscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: radial-gradient(ellipse at top, #49304d, #170f25 70%);
+  transition: opacity 1s, transform 1s;
+}
+
+.lock-card {
+  width: 100%;
+  max-width: 430px;
+  padding: 40px 25px;
+  text-align: center;
+  border: 1px solid #f7bfd755;
+  border-radius: 25px;
+  background: #ffffff0b;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 60px #e88bb522;
+}
+
+.kicker {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  direction: ltr;
+}
+
+.lock-title {
+  font-family: Georgia, serif;
+  font-size: 38px;
+  color: var(--pink);
+  margin: 20px 0;
+  direction: ltr;
+}
+
+.lock-text {
+  line-height: 2;
+  margin-bottom: 25px;
+}
+
+#password {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #f7bfd766;
+  border-radius: 15px;
+  background: #ffffff12;
+  color: white;
+  font-size: 25px;
+  text-align: center;
+  letter-spacing: 10px;
+  outline: none;
+}
+
+#password::placeholder {
+  color: #bdaabd;
+  font-size: 14px;
+  letter-spacing: 3px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.unlock-btn {
+  width: 100%;
+  margin-top: 17px;
+  padding: 16px;
+  border-radius: 50px;
+  background: linear-gradient(90deg, #ed9fc3, #f7c9dc);
+  color: #28172d;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+#error {
+  color: #ffabc9;
+  font-size: 12px;
+  margin-top: 15px;
+  min-height: 18px;
+}
+
+/* الصفحة الرئيسية */
+
+#main {
+  display: none;
+  opacity: 0;
+  transition: opacity 1.5s;
+}
+
+.container {
+  max-width: 750px;
+  margin: auto;
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(90px, 22vw, 150px);
+  color: var(--pink);
+  text-shadow: 0 0 40px #f7bfd766;
+  direction: ltr;
+}
+
+.hero-sub {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  margin-top: 20px;
+  direction: ltr;
+}
+
+.names {
+  margin-top: 15px;
+  color: var(--pink);
+  letter-spacing: 3px;
+  direction: ltr;
+}
+
+.heart {
+  font-size: 35px;
+  margin-top: 25px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  50% { transform: scale(1.3); }
+}
+
+/* كارت الرسالة */
+
+.card {
+  padding: 35px 25px;
+  margin: 25px 0;
+  border: 1px solid #e9c4d644;
+  border-radius: 25px;
+  background: linear-gradient(145deg,#ffffff12,#ffffff05);
+  box-shadow: 0 15px 60px #0004;
+}
+
+.card h2 {
+  font-family: Georgia, serif;
+  font-size: 32px;
+  color: var(--pink);
+  margin: 20px 0;
+  direction: ltr;
+}
+
+.message {
+  text-align: right;
+  font-size: 17px;
+  line-height: 2.3;
+}
+
+.message p {
+  margin-bottom: 15px;
+}
+
+.signature {
+  font-family: Georgia, serif;
+  color: var(--pink);
+  font-size: 22px;
+  margin-top: 25px;
+  direction: ltr;
+}
+
+.surprise-btn {
+  padding: 14px 25px;
+  border-radius: 50px;
+  margin-top: 25px;
+  color: white;
+  background: #ffffff15;
+  border: 1px solid #f7bfd766;
+}
+
+#surprise {
+  display: none;
+  margin-top: 25px;
+  line-height: 2.2;
+  color: var(--pink);
+  animation: appear 1s;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+footer {
+  padding: 35px 0;
+  color: #bdaabd;
+  font: 12px Georgia, serif;
+  direction: ltr;
+}
+
+/* قلوب ونجوم */
+
+.floating {
+  position: fixed;
+  bottom: -30px;
+  color: #f7bfd7;
+  pointer-events: none;
+  animation: floatUp 9s linear infinite;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% { opacity: .7; }
+  100% {
+    transform: translateY(-110vh) rotate(300deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- الأغنية -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="WhatsApp Audio 2026-12-30 at 10.32.01 AM.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- صفحة الدخول -->
+
+<section id="lockscreen">
+  <div class="lock-card">
+
+    <div class="kicker">
+      A PRIVATE LITTLE SURPRISE
+    </div>
+
+    <div class="lock-title">
+      Just for you ♡
+    </div>
+
+    <p class="lock-text">
+      فيه رسالة مستنياكي...<br>
+      بس الأول دخلي الباسورد يا منوشتي ❤️
+    </p>
+
+    <input
+      type="password"
+      id="password"
+      maxlength="4"
+      inputmode="numeric"
+      placeholder="Password"
+      autocomplete="off"
+    >
+
+    <button class="unlock-btn" id="unlockBtn" onclick="unlock()">
+      افتحي رسالتك ❤️
+    </button>
+
+    <div id="error"></div>
+
+    <p style="margin-top:25px;color:#e8c58b;font-size:12px;direction:ltr">
+      PASSWORD: 2027
+    </p>
+
+  </div>
+</section>
+
+<!-- الصفحة الرئيسية -->
+
+<div id="main">
+
+  <div class="container">
+
+    <section class="hero">
+
+      <div class="kicker">
+        A NEW CHAPTER BEGINS
+      </div>
+
+      <h1>2027</h1>
+
+      <div class="hero-sub">
+        365 new days. One favorite person.
+      </div>
+
+      <div class="names">
+        ABDO ♥ MONUSHTI
+      </div>
+
+      <div class="heart">♡</div>
+
+      <p style="margin-top:50px;color:#cdb9cb;font-size:12px">
+        SCROLL A LITTLE, MY LOVE ↓
+      </p>
+
+    </section>
+
+    <section class="card">
+
+      <div class="kicker">DEAR MONUSHTI</div>
+
+      <h2>My wish for 2027</h2>
+
+      <div class="message">
+
+        <p>يا منوشتي، ❤️</p>
+
+        <p>
+          سنة جديدة بتبدأ، وأجمل حاجة فيها إني داخلها وإنتِ في حياتي.
+        </p>
+
+        <p>
+          مش عارف السنة مخبّيالنا إيه، بس عارف إني أتمنى أعيش معاكي تفاصيلها كلها؛ ضحكتنا، أحلامنا، نجاحنا، وحتى الأيام الصعبة… طول ما إحنا سوا هتبقى أهون وأحلى.
+        </p>
+
+        <p>
+          نفسي 2027 تكون بداية سنين كتير نكبر فيها مع بعض، ونحقق اللي بنحلم بيه، ونفضل كل سنة نختار بعض من جديد.
+        </p>
+
+        <p>
+          كل سنة وإنتِ حبيبتي، وأقرب واحدة لقلبي، وأحلى صدفة وأجمل نصيب.
+        </p>
+
+      </div>
+
+      <div class="signature">
+        Forever starts with us. ♡
+      </div>
+
+      <button class="surprise-btn" onclick="showSurprise()">
+        وفيه حاجة صغيرة كمان… ✨
+      </button>
+
+      <div id="surprise">
+        <hr style="border-color:#ffffff22;margin:25px 0">
+
+        لو سألتيني أمنيتي في السنة الجديدة؟
+
+        <br>
+
+        <strong>
+          هختارك إنتِ… في 2027، وفي كل سنة بعدها. ❤️
+        </strong>
+      </div>
+
+    </section>
+
+    <footer>
+      MADE WITH LOVE · ABDO & MONUSHTI · 2027
+    </footer>
+
+  </div>
+</div>
+
+<script>
+
+/* فتح الموقع وتشغيل الأغنية */
+
+function unlock() {
+
+  const password = document.getElementById("password");
+  const lock = document.getElementById("lockscreen");
+  const main = document.getElementById("main");
+  const error = document.getElementById("error");
+  const music = document.getElementById("bgMusic");
+  const btn = document.getElementById("unlockBtn");
+
+  if (password.value === "2027") {
+
+    error.textContent = "";
+    btn.disabled = true;
+
+    // بدء الأغنية من ضغطة الدخول
+    music.volume = 0.7;
+
+    const playPromise = music.play();
+
+    if (playPromise !== undefined) {
+      playPromise.catch(() => {
+        console.log("تعذر تشغيل الأغنية. تأكد من وجود song.mp3");
+      });
+    }
+
+    // الانتقال السينمائي
+    lock.style.opacity = "0";
+    lock.style.transform = "scale(1.08)";
+
+    setTimeout(() => {
+
+      lock.style.display = "none";
+      main.style.display = "block";
+
+      setTimeout(() => {
+        main.style.opacity = "1";
+      }, 100);
+
+    }, 900);
+
+  } else {
+
+    error.textContent =
+      "مش ده الباسورد يا منوشتي، جربي تاني ❤️";
+
+    password.value = "";
+    password.focus();
+
+  }
+}
+
+/* Enter */
+
+document.getElementById("password")
+.addEventListener("keydown", function(e) {
+
+  if (e.key === "Enter") {
+    unlock();
+  }
+
+});
+
+/* المفاجأة */
+
+function showSurprise() {
+
+  document.getElementById("surprise").style.display = "block";
+
+  document.querySelector(".surprise-btn").style.display = "none";
+
+}
+
+/* القلوب والنجوم المتحركة */
+
+for (let i = 0; i < 18; i++) {
+
+  const heart = document.createElement("div");
+
+  heart.className = "floating";
+  heart.textContent = i % 2 ? "♡" : "✦";
+
+  heart.style.left = Math.random() * 100 + "%";
+  heart.style.animationDelay = Math.random() * 9 + "s";
+  heart.style.animationDuration =
+    7 + Math.random() * 7 + "s";
+
+  heart.style.fontSize =
+    12 + Math.random() * 18 + "px";
+
+  document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
